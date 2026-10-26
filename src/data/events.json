@@ -33,6 +33,34 @@
         "registrationUrl": "https://stebilampung.ac.id/the-16th-intraders-international-conference-on-sustainable-global-trade-and-economics/",
         "status": "Registration Open",
         "statusColor": "text-blue-500"
+      },
+      {
+        "id": "workshop-01",
+        "type": "Workshop",
+        "typeColor": "bg-purple-600",
+        "title": "10th Annual Workshop on The Philosophy and Techniques for Quantitative Research",
+        "speaker": "Prof. Dr. M. Tariq Majeed, Dr. Shakeel Shahzad",
+        "date": "December 1-3, 2026",
+        "time": "TBD",
+        "location": "Fatima Jinnah Women University, The Mall, Rawalpindi, Pakistan",
+        "description": "The 10th Annual Workshop, organized by the Department of Economics and the SDGs Research and Resource Centre (SRRC) at Fatima Jinnah Women University, focuses on quantitative research methods and practical data analysis. Sessions include Applied Econometric Analysis with Stata & R by Prof. Dr. M. Tariq Majeed (Quaid-i-Azam University, Islamabad) and Data Analysis Using AI by Dr. Shakeel Shahzad (Founder and Managing Director, Firm of Research, Policy and Development, Islamabad).",
+        "imageUrl": "/assets/images/workshop/workshop-01.jpeg",
+        "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfJfPg4Tm6U_gB96yqIpQfj47ixWJLFJBQvEV2KjDEPjUaBPA/viewform",
+        "status": "Registration Open",
+        "statusColor": "text-blue-500",
+        "registrationDeadline": "October 31, 2026",
+        "registrationFees": {
+          "FJWUStudents": "PKR 1,000",
+          "FJWUFacultyAndStaff": "PKR 1,500",
+          "NonFJWUParticipants": "PKR 2,000"
+        },
+        "contact": {
+          "email": [
+            "eco@fjwu.edu.pk",
+            "srrc@fjwu.edu.pk"
+          ],
+          "phone": "0337-7441010"
+        }
       }
     ]
   },
