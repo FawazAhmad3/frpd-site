@@ -28,10 +28,10 @@ export default function Footer() {
 
   return (
     <footer className="bg-blue-50 text-gray-700 mt-auto border-t-8 border-brand-accent">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Side */}
-          <div className="lg:col-span-7 space-y-10">
+          <div className="lg:col-span-7 space-y-4">
             <div className="flex items-center gap-6">
               <img src="/assets/icons/logo.png" alt="FRPD" className="h-24 w-auto object-contain" />
               <div className="border-l-2 border-gray-200 pl-6">
@@ -46,7 +46,7 @@ export default function Footer() {
                 { to: '/pages/research-wing', label: nav.research },
                 { to: '/pages/online-courses', label: nav.onlineCourses },
                 { to: '/pages/capacity-building', label: nav.capacityBuilding },
-                { to: '/pages/business-tax-services', label: nav.businessTax },
+                /* { to: '/pages/business-tax-services', label: nav.businessTax }, */
                 { to: '/pages/workshops-events', label: nav.workshops },
                 { to: '/pages/consultancy', label: nav.policyAdvisory },
                 { to: '/pages/datahub', label: nav.datahub },
