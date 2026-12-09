@@ -3,10 +3,26 @@ import { useLanguage } from '../../context/LanguageContext';
 import globalData from '../../data/global.json';
 
 const slides = [
-  { src: '/assets/images/01_JPEG.jpeg', alt: 'Economic Growth & Development' },
-  { src: '/assets/images/02_PNG.png', alt: 'Empowering Communities in Pakistan' },
-  { src: '/assets/images/03_JPEG.jpeg', alt: 'Academic & Policy Research' },
-  { src: '/assets/images/04_PNG.png', alt: 'Professional Capacity Building' },
+  {
+    src: '/assets/images/01_JPEG.jpeg',
+    mobileSrc: '/assets/images/01_mobile.jpeg',
+    alt: 'Economic Growth & Development',
+  },
+  {
+    src: '/assets/images/02_PNG.png',
+    mobileSrc: '/assets/images/02_mobile.jpeg',
+    alt: 'Empowering Communities in Pakistan',
+  },
+  {
+    src: '/assets/images/03_JPEG.jpeg',
+    mobileSrc: '/assets/images/03_mobile.jpeg',
+    alt: 'Academic & Policy Research',
+  },
+  {
+    src: '/assets/images/04_PNG.png',
+    mobileSrc: '/assets/images/04_mobile.jpeg',
+    alt: 'Professional Capacity Building',
+  },
 ];
 
 export default function Hero() {
@@ -33,16 +49,21 @@ export default function Hero() {
 
   return (
     <div className="relative w-full pt-4 lg:pt-6">
-      <div className="relative w-full h-[400px] md:h-[450px] lg:h-[550px] bg-brand-dark overflow-hidden bg-gray-900 group">
+      <div className="relative w-full h-[480px] sm:h-[520px] md:h-[450px] lg:h-[550px] bg-brand-dark overflow-hidden bg-gray-900 group">
         {slides.map((slide, i) => (
-          <img
+          <picture
             key={i}
-            src={slide.src}
-            alt={slide.alt}
-            className={`absolute inset-0 w-full h-full object-cover transition-all duration-[1500ms] ease-out ${
+            className={`absolute inset-0 w-full h-full transition-all duration-[1500ms] ease-out ${
               i === current ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
             }`}
-          />
+          >
+            <source media="(max-width: 767px)" srcSet={slide.mobileSrc} />
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              className="w-full h-full object-cover"
+            />
+          </picture>
         ))}
 
         <div className="absolute inset-0 bg-black/10 z-0 pointer-events-none"></div>
@@ -50,12 +71,14 @@ export default function Hero() {
         {/* Navigation */}
         <button
           onClick={prev}
+          aria-label="Previous slide"
           className="absolute left-2 md:left-8 top-1/2 -translate-y-1/2 text-gray-800/80 hover:text-black flex items-center justify-center transition-all z-20 hover:scale-110 drop-shadow-md"
         >
           <i className="fas fa-angle-left text-4xl md:text-7xl font-bold"></i>
         </button>
         <button
           onClick={next}
+          aria-label="Next slide"
           className="absolute right-2 md:right-8 top-1/2 -translate-y-1/2 text-gray-800/80 hover:text-black flex items-center justify-center transition-all z-20 hover:scale-110 drop-shadow-md"
         >
           <i className="fas fa-angle-right text-4xl md:text-7xl font-bold"></i>
@@ -66,6 +89,7 @@ export default function Hero() {
           {slides.map((_, i) => (
             <button
               key={i}
+              aria-label={`Go to slide ${i + 1}`}
               onClick={() => goTo(i)}
               className={`w-3 h-3 rounded-full transition-all cursor-pointer shadow-lg ${
                 i === current ? 'bg-white scale-125' : 'bg-white/40'
