@@ -3,10 +3,10 @@ import { useLanguage } from '../../context/LanguageContext';
 import globalData from '../../data/global.json';
 
 const slides = [
-  { src: '/assets/images/hero_economic_growth.png', alt: 'Economic Growth & Development' },
-  { src: '/assets/images/hero_community.png', alt: 'Empowering Communities in Pakistan' },
-  { src: '/assets/images/hero_research.png', alt: 'Academic & Policy Research' },
-  { src: '/assets/images/hero_training.png', alt: 'Professional Capacity Building' },
+  { src: '/assets/images/01_JPEG.jpeg', alt: 'Economic Growth & Development' },
+  { src: '/assets/images/02_PNG.png', alt: 'Empowering Communities in Pakistan' },
+  { src: '/assets/images/03_JPEG.jpeg', alt: 'Academic & Policy Research' },
+  { src: '/assets/images/04_PNG.png', alt: 'Professional Capacity Building' },
 ];
 
 export default function Hero() {
