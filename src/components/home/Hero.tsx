@@ -4,7 +4,7 @@ import globalData from '../../data/global.json';
 
 const slides = [
   {
-    src: '/assets/images/01_JPEG.jpeg',
+    src: '/assets/images/01_PNG.png',
     mobileSrc: '/assets/images/01_mobile.jpeg',
     alt: 'Economic Growth & Development',
   },
@@ -108,3 +108,4 @@ export default function Hero() {
     </div>
   );
 }
+
