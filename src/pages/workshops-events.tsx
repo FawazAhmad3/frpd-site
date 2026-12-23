@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import CardEvent from '../components/events/CardEvent';
 import eventsData from '../data/events.json';
 import { useLanguage } from '../context/LanguageContext';
@@ -8,7 +8,22 @@ export default function WorkshopsEvents() {
   const { language } = useLanguage();
   const data = (eventsData as any)[language] || eventsData.en;
   const header = data.header;
-  const allEvents = data.events || [];
+  const [cmsEvents, setCmsEvents] = useState<any[]>([]);
+  const [cmsEventsError, setCmsEventsError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/events/public.php?language=' + encodeURIComponent(language), { cache: 'no-store' })
+      .then(async response => {
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || 'Events unavailable');
+        if (active) { setCmsEvents(Array.isArray(result.events) ? result.events : []); setCmsEventsError(false); }
+      })
+      .catch(() => { if (active) setCmsEventsError(true); });
+    return () => { active = false; };
+  }, [language]);
+
+  const allEvents = [...cmsEvents, ...(data.events || [])];
 
   const [currentFilter, setCurrentFilter] = useState('All');
   const [isStatusFilter, setIsStatusFilter] = useState(false);
@@ -83,7 +98,16 @@ export default function WorkshopsEvents() {
       {/* Main Content */}
       <section className="py-20 bg-gray-50/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          {cmsEventsError && (
+          <p className="mb-6 text-center text-sm text-gray-500">
+            {language === 'ar' ? 'تعذر تحميل بعض الفعاليات الجديدة.' :
+             language === 'fr' ? 'Certaines nouvelles activités ne sont pas disponibles.' :
+             language === 'de' ? 'Einige neue Veranstaltungen konnten nicht geladen werden.' :
+             language === 'zh' ? '部分新活动暂时无法加载。' :
+             'Newly published events are temporarily unavailable. Existing events are still displayed.'}
+          </p>
+        )}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {filtered.length === 0 ? (
               <div className="col-span-full py-20 text-center text-gray-400">
                 {language === 'ar' ? 'لم يتم العثور على فعاليات للفئة المختارة.' : 

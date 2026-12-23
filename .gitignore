@@ -1,22 +1,52 @@
-# dependencies
-/node_modules
+
+# Dependencies
+/node_modules/
 /.pnp
 .pnp.js
 
-# testing
-/coverage
+# Testing
+/coverage/
 
-# production
-# /dist
+# Production build
+/dist/
 
-# misc
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Local database backups
+*.sql.bak
+*.sql.backup
+
+# Private application storage
+/backend/storage/career-applications/*
+!/backend/storage/career-applications/.gitkeep
+
+# Uploaded CMS files - preserve locally, do not push to Git
+/backend/public/uploads/*
+!/backend/public/uploads/certificates/
+/backend/public/uploads/certificates/*
+!/backend/public/uploads/certificates/.htaccess
+!/backend/public/uploads/certificates/templates/
+/backend/public/uploads/certificates/templates/*
+!/backend/public/uploads/certificates/templates/.htaccess
+/backend/uploads/
+
+# Temporary and backup files
+*.backup
+*.backup-*
+*.backup-before-*
+*.bak
+
+# Local testing images
+image-test.jpg
+image-test-fixed.jpg
+
+# Miscellaneous
 .DS_Store
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
 
-# linter/formatter
+# Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -29,3 +59,5 @@ yarn-error.log*
 *.njsproj
 *.sln
 *.sw?
+
+/public/assets/certificates/managing-director-signature.webp

@@ -1,0 +1,39 @@
+/* Lightweight decorative Earth: pure SVG + CSS, no WebGL dependency. */
+.frpd-globe {
+  position: absolute; z-index: 6; top: 24px; left: clamp(18px, 4vw, 64px);
+  width: 190px; aspect-ratio: 1; pointer-events: none;
+  display: grid; place-items: center; isolation: isolate;
+  filter: drop-shadow(0 9px 18px rgb(0 14 42 / 28%));
+}
+.frpd-globe-halo {
+  position: absolute; inset: 5%; border-radius: 50%;
+  background: radial-gradient(circle, rgb(60 177 237 / 22%), rgb(20 85 151 / 7%) 58%, transparent 72%);
+  filter: blur(8px); animation: frpd-globe-pulse 5s ease-in-out infinite;
+}
+.frpd-globe-svg { position: relative; z-index: 1; width: 100%; height: 100%; overflow: visible; }
+.frpd-globe-map { transform-origin: 120px 120px; animation: frpd-earth-turn 48s linear infinite; }
+.frpd-globe-land { fill: url(#frpdLand); stroke: #d5f5e7; stroke-opacity: .35; stroke-width: .8; }
+.frpd-globe-orbit {
+  position: absolute; z-index: 0; width: 112%; height: 34%; border: 1px solid rgb(196 237 255 / 35%);
+  border-radius: 50%; transform: rotate(-25deg); box-shadow: 0 0 9px rgb(89 193 245 / 14%);
+}
+.frpd-globe-orbit-one { animation: frpd-orbit-breathe 7s ease-in-out infinite; }
+.frpd-globe-orbit-two { width: 105%; height: 42%; transform: rotate(62deg); border-color: rgb(255 197 108 / 25%); }
+.frpd-globe-caption {
+  position: absolute; left: 50%; bottom: -13px; transform: translateX(-50%);
+  white-space: nowrap; padding: 5px 9px; border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 20px; background: rgb(8 25 52 / 72%); color: #fff;
+  font: 700 8px/1.2 Arial, sans-serif; letter-spacing: 1.15px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 18%); backdrop-filter: blur(6px);
+}
+.frpd-globe-caption i { display: inline-block; width: 5px; height: 5px; margin: 0 5px 1px 0; border-radius: 50%; background: #f6b75b; box-shadow: 0 0 7px #f6b75b; }
+@keyframes frpd-earth-turn { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes frpd-globe-pulse { 0%,100% { opacity: .65; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
+@keyframes frpd-orbit-breathe { 0%,100% { opacity: .45; } 50% { opacity: .9; } }
+@media (max-width: 767px) {
+  .frpd-globe { width: 112px; top: 15px; left: 12px; }
+  .frpd-globe-caption { bottom: -9px; font-size: 6px; letter-spacing: .65px; padding: 4px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frpd-globe-map, .frpd-globe-halo, .frpd-globe-orbit-one { animation: none !important; }
+}

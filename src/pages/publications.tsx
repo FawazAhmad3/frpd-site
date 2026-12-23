@@ -5,17 +5,117 @@ import pubData from '../data/publications.json';
 import { useLanguage } from '../context/LanguageContext';
 import SEO from '../components/shared/SEO';
 
+interface CmsPublication {
+  id: number;
+  slug: string;
+  author: string | null;
+  publication_date: string | null;
+  category_key: string;
+  category_name: string;
+  title: string;
+  description: string | null;
+  content: string | null;
+  language_code: string;
+  cover_url: string | null;
+  document_url: string | null;
+}
+
+const categoryTypes: Record<string, string> = {
+  blog: 'Blog',
+  report: 'Report',
+  article: 'Article',
+  policy_brief: 'Policy Brief',
+  magazine: 'Magazine',
+  book: 'Book',
+};
+
+const categoryClasses: Record<string, string> = {
+  blog: 'bg-green-100 text-green-700',
+  report: 'bg-blue-100 text-blue-700',
+  article: 'bg-purple-100 text-purple-700',
+  policy_brief: 'bg-amber-100 text-amber-700',
+  magazine: 'bg-pink-100 text-pink-700',
+  book: 'bg-indigo-100 text-indigo-700',
+};
+
+function formatPublicationDate(value: string | null): string {
+  if (!value) return '';
+  const date = new Date(`${value}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat('en', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  }).format(date);
+}
+
 export default function Publications() {
   const { language } = useLanguage();
   const pageData = (pubData as any)[language] || pubData.en;
   const ui = pageData.ui;
-  const publications = pageData.publications || [];
+  const legacyPublications = pageData.publications || [];
 
+  const [cmsPublications, setCmsPublications] = useState<any[]>([]);
   const [currentFilter, setCurrentFilter] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');
   const [modalItem, setModalItem] = useState<any>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 6;
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadCmsPublications() {
+      try {
+        const response = await fetch(
+          `/api/publications/public.php?language=${encodeURIComponent(language)}`,
+          { method: 'GET', signal: controller.signal }
+        );
+
+        if (!response.ok) {
+          throw new Error(`Publications API returned HTTP ${response.status}`);
+        }
+
+        const result = await response.json();
+
+        if (!result.success || !Array.isArray(result.publications)) {
+          throw new Error('Unexpected publications API response.');
+        }
+
+        const mapped = (result.publications as CmsPublication[]).map((item) => {
+          const type = categoryTypes[item.category_key] || item.category_name || 'Publication';
+
+          return {
+            id: `cms-${item.id}`,
+            title: item.title || 'Untitled publication',
+            author: item.author || 'FRPD Research Team',
+            date: formatPublicationDate(item.publication_date),
+            type,
+            typeClass: categoryClasses[item.category_key] || 'bg-gray-100 text-gray-700',
+            description: item.description || '',
+            content: item.content || '',
+            thumbnail: item.cover_url || '',
+            downloadUrl: item.document_url || '',
+          };
+        });
+
+        setCmsPublications(mapped);
+      } catch (error) {
+        if (error instanceof Error && error.name === 'AbortError') return;
+        console.error('Unable to load CMS publications:', error);
+        setCmsPublications([]);
+      }
+    }
+
+    loadCmsPublications();
+    return () => controller.abort();
+  }, [language]);
+
+  // Keep every existing JSON publication and append only published CMS records.
+  const publications = useMemo(
+    () => [...legacyPublications, ...cmsPublications],
+    [legacyPublications, cmsPublications]
+  );
 
   const filterButtons = [
     { label: ui.filterAll, value: 'All' },
@@ -28,10 +128,12 @@ export default function Publications() {
   ];
 
   const filtered = useMemo(() => {
+    const term = searchTerm.toLowerCase();
     return publications.filter((item: any) => {
       const matchesFilter = currentFilter === 'All' || item.type === currentFilter;
-      const matchesSearch = item.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                            item.author.toLowerCase().includes(searchTerm.toLowerCase());
+      const matchesSearch =
+        (item.title || '').toLowerCase().includes(term) ||
+        (item.author || '').toLowerCase().includes(term);
       return matchesFilter && matchesSearch;
     });
   }, [publications, currentFilter, searchTerm]);
@@ -63,7 +165,7 @@ export default function Publications() {
             </h1>
             <div className="w-20 h-1 bg-brand-accent mx-auto"></div>
           </div>
-          
+
           <div className="max-w-2xl mx-auto">
             <div className="relative group shadow-sm">
               <i className="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brand-accent transition-colors"></i>
@@ -132,10 +234,10 @@ export default function Publications() {
                   </div>
                 ) : (
                   paginatedItems.map((item: any) => (
-                    <CardPublication 
-                      key={item.id} 
-                      {...item} 
-                      onOpenModal={(id) => setModalItem(publications.find((p: any) => p.id === id))} 
+                    <CardPublication
+                      key={item.id}
+                      {...item}
+                      onOpenModal={(id) => setModalItem(publications.find((p: any) => p.id === id))}
                     />
                   ))
                 )}
@@ -148,14 +250,14 @@ export default function Publications() {
                     onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
                     disabled={currentPage === 1}
                     className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-all ${
-                      currentPage === 1 
-                        ? 'text-gray-300 border-gray-100 cursor-not-allowed' 
+                      currentPage === 1
+                        ? 'text-gray-300 border-gray-100 cursor-not-allowed'
                         : 'text-brand-dark border-gray-200 hover:border-brand-accent hover:text-brand-accent shadow-sm'
                     }`}
                   >
                     <i className="fas fa-chevron-left text-xs"></i>
                   </button>
-                  
+
                   {[...Array(totalPages)].map((_, i) => (
                     <button
                       key={i + 1}
@@ -174,8 +276,8 @@ export default function Publications() {
                     onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
                     disabled={currentPage === totalPages}
                     className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-all ${
-                      currentPage === totalPages 
-                        ? 'text-gray-300 border-gray-100 cursor-not-allowed' 
+                      currentPage === totalPages
+                        ? 'text-gray-300 border-gray-100 cursor-not-allowed'
                         : 'text-brand-dark border-gray-200 hover:border-brand-accent hover:text-brand-accent shadow-sm'
                     }`}
                   >

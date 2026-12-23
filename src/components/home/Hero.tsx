@@ -11,17 +11,17 @@ const slides = [
   {
     src: '/assets/images/02_PNG.png',
     mobileSrc: '/assets/images/02_mobile.jpeg',
-    alt: 'Empowering Communities in Pakistan',
+    alt: 'Research Policy and Training',
   },
   {
     src: '/assets/images/03_JPEG.jpeg',
     mobileSrc: '/assets/images/03_mobile.jpeg',
-    alt: 'Academic & Policy Research',
+    alt: 'Conference',
   },
   {
     src: '/assets/images/04_PNG.png',
     mobileSrc: '/assets/images/04_mobile.jpeg',
-    alt: 'Professional Capacity Building',
+    alt: 'Professional Capacity Global Research',
   },
 ];
 
