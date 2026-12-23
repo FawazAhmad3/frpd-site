@@ -3,6 +3,14 @@ import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import globalData from '../../data/global.json';
 
+const newsLabels: Record<string, string> = {
+  en: 'News & Media',
+  ar: 'الأخبار والإعلام',
+  fr: 'Actualités et médias',
+  de: 'Nachrichten & Medien',
+  zh: '新闻与媒体',
+};
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
@@ -10,6 +18,7 @@ export default function Navbar() {
   const t = (globalData as any)[language].nav;
 
   const isActive = (path: string) => location.pathname === path;
+  const newsLabel = newsLabels[language] || newsLabels.en;
 
   return (
     <nav className="bg-white text-brand-dark shadow-[0_5px_15px_rgba(0,0,0,0.25)] sticky top-0 z-50">
@@ -53,7 +62,9 @@ export default function Navbar() {
 
               <Link to="/pages/workshops-events" className="hover:text-brand-accent transition-colors">{t.workshops}</Link>
               <Link to="/pages/publications" className="hover:text-brand-accent transition-colors">{t.publications}</Link>
+              <Link to="/news" className={`hover:text-brand-accent transition-colors ${location.pathname.startsWith('/news') ? 'text-brand-accent' : ''}`}>{newsLabel}</Link>
               <Link to="/pages/datahub" className="hover:text-brand-accent transition-colors">{t.datahub}</Link>
+              <Link to="/certificate-verification" className={`hover:text-brand-accent transition-colors ${location.pathname === '/certificate-verification' ? 'text-brand-accent' : ''}`}>Certificate Verification</Link>
 
               {/* About Us Dropdown */}
               <div className="relative dropdown group">
@@ -78,6 +89,14 @@ export default function Navbar() {
                 {t.contactUs}
               </Link>
 
+              {/* Admin Panel access for desktop users */}
+              <Link
+                to="/admin/dashboard"
+                className="hidden lg:inline-block bg-brand-accent text-white px-5 py-2.5 rounded-full hover:bg-blue-600 transition-colors shadow-md font-semibold"
+              >
+                Admin
+              </Link>
+
               {/* Language Switcher */}
               <div className="relative dropdown group">
                 <button className="flex items-center space-x-2 text-brand-dark hover:text-brand-accent transition-colors font-medium py-2 px-3 rounded-lg hover:bg-gray-50 border border-gray-100 lg:border-none lg:hover:bg-transparent">
@@ -100,6 +119,7 @@ export default function Navbar() {
                   onClick={() => setMobileOpen(!mobileOpen)}
                   className="text-brand-dark hover:text-brand-accent focus:outline-none p-2 flex items-center justify-center min-w-[44px] min-h-[44px]"
                   aria-label="Toggle Menu"
+                  aria-expanded={mobileOpen}
                 >
                   <i className="fas fa-bars text-2xl"></i>
                 </button>
@@ -120,8 +140,10 @@ export default function Navbar() {
             /*{ to: '/pages/business-tax-services', label: t.businessTax },*/
             { to: '/pages/workshops-events', label: t.workshops },
             { to: '/pages/publications', label: t.publications },
+            { to: '/news', label: newsLabel },
             { to: '/pages/consultancy', label: t.policyAdvisory },
             { to: '/pages/datahub', label: t.datahub },
+            { to: '/certificate-verification', label: 'Certificate Verification' },
             { to: '/pages/mandate', label: t.mandate },
             { to: '/pages/careers', label: t.careers },
           ].map((item: any) => (
@@ -129,7 +151,7 @@ export default function Navbar() {
               key={item.to}
               to={item.to}
               onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2 rounded-md text-base font-medium text-brand-dark hover:text-brand-accent hover:bg-gray-50 transition"
+              className={`block px-3 py-2 rounded-md text-base font-medium text-brand-dark hover:text-brand-accent hover:bg-gray-50 transition ${location.pathname === item.to ? 'text-brand-accent' : ''}`}
             >
               {item.label}
             </Link>
@@ -141,7 +163,16 @@ export default function Navbar() {
           >
             {t.contactUs}
           </Link>
-          
+
+          {/* Admin Panel access for mobile users */}
+          <Link
+            to="/admin/dashboard"
+            onClick={() => setMobileOpen(false)}
+            className="block px-3 py-2 rounded-md text-base font-bold text-brand-accent hover:text-brand-dark hover:bg-gray-50 transition"
+          >
+            Admin Panel
+          </Link>
+
           <div className="border-t border-gray-100 my-2 pt-2 px-3">
             <span className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3 block">Switch Language</span>
             <div className="grid grid-cols-2 gap-2">

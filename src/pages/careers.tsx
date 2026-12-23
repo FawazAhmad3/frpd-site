@@ -1,88 +1,33 @@
+import { useEffect, useState } from 'react';
 import CardCareer from '../components/careers/CardCareer';
 import careersData from '../data/careers.json';
 import { useLanguage } from '../context/LanguageContext';
 import SEO from '../components/shared/SEO';
 
+type PublicOpportunity = {id:number;title:string;description:string;opportunity_type:string;employment_type:string|null;department:string|null;location:string|null;deadline:string|null;positions:number|null};
 export default function Careers() {
-  const { language } = useLanguage();
-  const pageData = (careersData as any)[language] || careersData.en;
-  const data = pageData.careers || {};
-
-  return (
-    <main className="flex-grow">
-      <SEO
-        title="Careers, Fellowships & Job Opportunities"
-        description="Join FRPD's team of economists, data scientists, policy analysts, and AI researchers. Explore current job openings, research fellowships, and internship opportunities."
-        keywords="Careers, Job Openings, Research Fellowships, Policy Analyst Jobs, Economist Positions, Data Science Careers, Internships FRPD"
-        canonicalUrl="/pages/careers"
-      />
-      {/* Page Header */}
-      <section className="bg-brand-dark py-20 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
-        </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <span className="inline-block px-4 py-1.5 bg-brand-accent/20 text-brand-accent text-[10px] font-bold uppercase tracking-[0.2em] rounded-full mb-4">
-            {language === 'ar' ? 'الفرص' : language === 'fr' ? 'Opportunités' : language === 'de' ? 'Chancen' : language === 'zh' ? '机遇' : 'Opportunities'}
-          </span>
-          <h1 className="text-4xl md:text-5xl font-heading font-bold text-white mb-4">{data.title}</h1>
-          <p className="text-gray-400 max-w-2xl mx-auto text-lg leading-relaxed">{data.summary}</p>
-        </div>
-      </section>
-
-      {/* Job Listings */}
-      <section className="py-20 bg-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <span className="text-brand-accent font-bold tracking-[0.3em] uppercase text-xs block mb-4">
-              {language === 'ar' ? 'الوظائف الحالية' : language === 'fr' ? 'Ouvertures actuelles' : language === 'de' ? 'Aktuelle Stellenangebote' : language === 'zh' ? '当前职位' : 'Current Openings'}
-            </span>
-            <h2 className="text-4xl font-heading font-bold text-gray-900 italic">
-              {language === 'ar' ? 'المناصب المفتوحة' : language === 'fr' ? 'Postes ouverts' : language === 'de' ? 'Offene Stellen' : language === 'zh' ? '空缺职位' : 'Open Positions'}
-            </h2>
-            <div className="w-20 h-1 bg-brand-accent mx-auto mt-6 rounded-full"></div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {(data.listings || []).map((listing: any, i: number) => {
-              const isCentered = i === 3 && data.listings.length === 4;
-              return (
-                <div key={i} className={`flex flex-col ${isCentered ? 'lg:col-start-2' : ''}`}>
-                  <CardCareer {...listing} />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Talent Pool CTA */}
-      <section className="py-20 bg-brand-gray overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <div className="bg-white p-12 rounded-3xl shadow-lg border border-gray-100">
-            <div className="w-20 h-20 bg-brand-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-8">
-              <i className="fas fa-user-plus text-brand-accent text-3xl"></i>
-            </div>
-            <h2 className="text-3xl font-heading font-bold text-brand-dark mb-4">
-              {language === 'ar' ? 'لا تجد ما يناسبك؟' : language === 'fr' ? 'Vous ne trouvez pas votre bonheur ?' : language === 'de' ? 'Nichts Passendes dabei?' : language === 'zh' ? '没有合适的？' : "Don't See a Fit?"}
-            </h2>
-            <p className="text-gray-500 text-lg mb-8 max-w-xl mx-auto">
-              {language === 'ar' ? 'أرسل سيرتك الذاتية إلى تجمع المواهب العالمي لدينا. سنتواصل معك عندما يتوفر دور مناسب.' : 
-               language === 'fr' ? 'Soumettez votre CV à notre vivier de talents mondial. Nous vous contacterons dès qu\'un poste correspondant sera disponible.' :
-               language === 'de' ? 'Reichen Sie Ihren Lebenslauf in unserem globalen Talentpool ein. Wir melden uns, wenn eine passende stelle frei wird.' :
-               language === 'zh' ? '将您的简历提交到我们的全球人才库。当有匹配的角色可用时，我们会与您联系。' :
-               "Submit your CV to our global talent pool. We'll reach out when a matching role becomes available."}
-            </p>
-            <a
-              href={data.cvLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block px-10 py-4 bg-brand-dark text-white font-bold rounded-full hover:bg-brand-accent transition-all btn-hover shadow-xl"
-            >
-              {language === 'ar' ? 'انضم إلى تجمع المواهب' : language === 'fr' ? 'Rejoindre le vivier de talents' : language === 'de' ? 'Talentpool beitreten' : language === 'zh' ? '加入人才库' : 'Join Talent Pool'} <i className="fas fa-arrow-right ml-2"></i>
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
+ const {language}=useLanguage(); const pageData=(careersData as any)[language]||careersData.en; const data=pageData.careers||{};
+ const [opportunities,setOpportunities]=useState<PublicOpportunity[]>([]); const [loadError,setLoadError]=useState(false);
+ const [selected,setSelected]=useState<PublicOpportunity|null>(null); const [submitting,setSubmitting]=useState(false);
+ const [notice,setNotice]=useState(''); const [reference,setReference]=useState('');
+ useEffect(()=>{let active=true;fetch('/api/careers/public.php?language='+encodeURIComponent(language),{cache:'no-store'}).then(async r=>{const d=await r.json();if(!r.ok||!d.success)throw new Error();if(active){setOpportunities(d.opportunities||[]);setLoadError(false);}}).catch(()=>{if(active)setLoadError(true);});return()=>{active=false;};},[language]);
+ async function submitApplication(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(!selected)return;const formElement=e.currentTarget;setSubmitting(true);setNotice('');setReference('');const form=new FormData(e.currentTarget);form.set('career_id',String(selected.id));try{const r=await fetch('/api/careers/apply.php',{method:'POST',body:form});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.message||'Unable to submit application.');setReference(d.reference_number||'');setNotice(d.message||'Application received.');formElement.reset();}catch(err){setNotice(err instanceof Error?err.message:'Unable to submit application.');}finally{setSubmitting(false);}}
+ const typeLabel=(v:string)=>({job:'Job opportunity',internship:'Internship',fellowship:'Fellowship',volunteer:'Volunteer opportunity'} as Record<string,string>)[v]||v;
+ return <main className="flex-grow">
+  <SEO title="Careers, Fellowships & Job Opportunities" description="Explore FRPD job openings, research fellowships and internship opportunities." keywords="Careers, Job Openings, Research Fellowships, Internships FRPD" canonicalUrl="/pages/careers"/>
+  <section className="bg-brand-dark py-20 relative overflow-hidden"><div className="absolute inset-0 opacity-5"><div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"/></div><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center"><span className="inline-block px-4 py-1.5 bg-brand-accent/20 text-brand-accent text-[10px] font-bold uppercase tracking-[0.2em] rounded-full mb-4">{language==='ar'?'الفرص':language==='fr'?'Opportunités':language==='de'?'Chancen':language==='zh'?'机遇':'Opportunities'}</span><h1 className="text-4xl md:text-5xl font-heading font-bold text-white mb-4">{data.title}</h1><p className="text-gray-400 max-w-2xl mx-auto text-lg leading-relaxed">{data.summary}</p></div></section>
+  <section className="py-16 bg-white"><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   <div className="text-center mb-12"><span className="text-brand-accent font-bold tracking-[0.3em] uppercase text-xs block mb-4">{language==='ar'?'الفرص الحالية':language==='fr'?'Opportunités actuelles':language==='de'?'Aktuelle Möglichkeiten':language==='zh'?'当前机会':'Current Opportunities'}</span><h2 className="text-4xl font-heading font-bold text-gray-900">{language==='ar'?'الوظائف والتدريب':language==='fr'?'Emplois et stages':language==='de'?'Stellen und Praktika':language==='zh'?'工作与实习':'Jobs & Internships'}</h2><div className="w-20 h-1 bg-brand-accent mx-auto mt-6 rounded-full"/></div>
+   {loadError&&<p className="mb-5 text-center text-sm text-gray-500">New opportunities are temporarily unavailable. Existing listings are shown below.</p>}
+   {(opportunities.length>0)&&<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">{opportunities.map(item=><article key={item.id} className="border border-gray-100 rounded-3xl p-7 shadow-sm flex flex-col"><div className="flex justify-between gap-3 mb-5"><span className="text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 rounded-full px-3 py-1">{typeLabel(item.opportunity_type)}</span>{item.deadline&&<span className="text-xs text-gray-500">Deadline: {item.deadline}</span>}</div><h3 className="text-2xl font-bold text-brand-dark mb-2">{item.title}</h3><p className="text-sm text-gray-500 mb-4">{[item.department,item.location,item.employment_type].filter(Boolean).join(' · ')}</p><p className="text-gray-600 leading-relaxed whitespace-pre-line flex-grow">{item.description}</p><button onClick={()=>{setSelected(item);setNotice('');setReference('');}} className="mt-6 px-5 py-3 rounded-xl bg-brand-dark text-white font-bold hover:bg-brand-accent transition-colors">Apply Now</button></article>)}</div>}
+   {(data.listings||[]).length>0&&<><h3 className="text-xl font-bold text-brand-dark mb-6">{opportunities.length?'Other FRPD opportunities':'Current Openings'}</h3><div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">{(data.listings||[]).map((listing:any,i:number)=><div key={i} className="flex flex-col"><CardCareer {...listing}/></div>)}</div></>}
+   {!opportunities.length&&!(data.listings||[]).length&&<p className="text-center text-gray-500 py-10">There are no open opportunities at the moment. Please check again later.</p>}
+  </div></section>
+  <section className="py-16 bg-brand-gray"><div className="max-w-4xl mx-auto px-4 text-center"><div className="bg-white p-10 rounded-3xl shadow-lg border border-gray-100"><h2 className="text-3xl font-heading font-bold text-brand-dark mb-4">{language==='ar'?'لا تجد فرصة مناسبة؟':language==='fr'?'Vous ne trouvez pas de poste adapté ?':language==='de'?'Keine passende Stelle?':language==='zh'?'没有合适的机会？':"Don't See a Fit?"}</h2><p className="text-gray-500 text-lg max-w-xl mx-auto">Please check this page for future vacancies, fellowships and internship announcements.</p><a href="/pages/contact" className="inline-block mt-6 px-8 py-3 bg-brand-dark text-white font-bold rounded-full hover:bg-brand-accent transition-colors">Contact FRPD</a></div></div></section>
+  {selected&&<div className="fixed inset-0 z-[100] bg-black/60 overflow-y-auto p-4 flex items-start justify-center"><div className="bg-white rounded-2xl w-full max-w-2xl my-8 p-6 md:p-8"><div className="flex justify-between gap-4 items-start"><div><span className="text-xs uppercase tracking-wider text-emerald-700 font-bold">{typeLabel(selected.opportunity_type)}</span><h2 className="text-2xl font-bold text-brand-dark mt-1">Apply: {selected.title}</h2></div><button onClick={()=>setSelected(null)} className="text-2xl text-gray-500" aria-label="Close application form">×</button></div>
+   {notice&&<div className="my-4 p-3 rounded-lg bg-emerald-50 text-emerald-800" role="status">{notice}{reference&&<p className="font-bold mt-1">Reference: {reference}</p>}</div>}
+   {!reference&&<form onSubmit={submitApplication} className="mt-5 space-y-4"><div className="grid md:grid-cols-2 gap-4"><label className="text-sm font-semibold">Full name *<input name="applicant_name" required maxLength={190} className="mt-1 w-full border rounded-lg p-3"/></label><label className="text-sm font-semibold">Email address *<input name="email" type="email" required maxLength={190} className="mt-1 w-full border rounded-lg p-3"/></label><label className="text-sm font-semibold">Phone number *<input name="phone" required maxLength={60} className="mt-1 w-full border rounded-lg p-3"/></label><label className="text-sm font-semibold">Education<input name="education" maxLength={255} className="mt-1 w-full border rounded-lg p-3"/></label><label className="text-sm font-semibold md:col-span-2">Relevant experience<input name="experience" maxLength={255} className="mt-1 w-full border rounded-lg p-3"/></label></div><label className="block text-sm font-semibold">Cover letter / message<textarea name="cover_letter" rows={4} maxLength={10000} className="mt-1 w-full border rounded-lg p-3"/></label><label className="block text-sm font-semibold">CV / Resume * (PDF, DOC or DOCX; maximum 5 MB)<input name="cv" type="file" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="mt-1 block w-full border rounded-lg p-3"/></label><div className="hidden" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div><p className="text-xs text-gray-500">Your CV is stored privately and can only be accessed by authorized FRPD administrators reviewing applications.</p><button disabled={submitting} className="w-full rounded-xl bg-emerald-700 text-white py-3 font-bold disabled:opacity-50">{submitting?'Submitting...':'Submit application'}</button></form>}
+   {reference&&<button onClick={()=>setSelected(null)} className="mt-5 px-5 py-3 rounded-xl bg-brand-dark text-white font-bold">Close</button>}
+  </div></div>}
+ </main>;
 }

@@ -1,0 +1,2 @@
+<?php
+require_once __DIR__ . '/../../../auth/api-helper.php';$auth=initializeAuth();requireAuthenticatedUser($auth);$n=(string)($_GET['name']??'');if(!preg_match('/^[a-f0-9]{36}\.pdf$/',$n)){http_response_code(404);exit;}$p=__DIR__.'/../../uploads/research-team/private/'.$n;if(!is_file($p)){http_response_code(404);exit;}header('Content-Type: application/pdf');header('X-Content-Type-Options: nosniff');header('Content-Disposition: attachment; filename="researcher-cv.pdf"');header('Content-Length: '.filesize($p));readfile($p);

@@ -1,0 +1,2 @@
+<?php
+$n=(string)($_GET['name']??'');if(!preg_match('/^[a-f0-9]{36}\.(jpg|png|webp)$/',$n)){http_response_code(404);exit;}$p=__DIR__.'/../../uploads/research-team/photos/'.$n;if(!is_file($p)){http_response_code(404);exit;}$e=pathinfo($n,PATHINFO_EXTENSION);$m=['jpg'=>'image/jpeg','png'=>'image/png','webp'=>'image/webp'];header('Content-Type: '.$m[$e]);header('X-Content-Type-Options: nosniff');header('Cache-Control: public, max-age=86400');readfile($p);

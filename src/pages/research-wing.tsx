@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import CardResearch from '../components/research/CardResearch';
 import ModalResearch from '../components/research/ModalResearch';
 import researchDataAll from '../data/research-wing.json';
@@ -7,11 +7,30 @@ import globalData from '../data/global.json';
 import SEO from '../components/shared/SEO';
 
 type ResearchItem = any;
+type Researcher = {full_name:string;designation:string|null;institution:string|null;qualification:string|null;expertise:string|null;photo_url:string|null;linkedin_url:string|null;website_url:string|null;biography:string|null};
 
 export default function ResearchWing() {
   const { language } = useLanguage();
   const langData = (researchDataAll as any)[language] || (researchDataAll as any).en;
-  const researchData = langData.items;
+  const [cmsProjects, setCmsProjects] = useState<any[]>([]);
+  const [researchers, setResearchers] = useState<Researcher[]>([]);
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/research/public.php?language=${language}`, { cache: 'no-store' })
+      .then(response => response.json())
+      .then(data => { if (active && data.success && Array.isArray(data.projects)) setCmsProjects(data.projects); })
+      .catch(() => { if (active) setCmsProjects([]); });
+    return () => { active = false; };
+  }, [language]);
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/research-team/public.php?lang=${language}`, { cache: 'no-store' })
+      .then(response => response.json())
+      .then(data => { if (active && data.success && Array.isArray(data.researchers)) setResearchers(data.researchers); })
+      .catch(() => { if (active) setResearchers([]); });
+    return () => { active = false; };
+  }, [language]);
+  const researchData = [...langData.items, ...cmsProjects];
   const categories = langData.filters.categories;
   const types = langData.filters.types;
   const t = (globalData as any)[language].buttons;
@@ -117,6 +136,35 @@ export default function ResearchWing() {
         </div>
       </section>
 
+      {researchers.length > 0 && (
+        <section className="bg-slate-50 py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="mb-10 text-center">
+              <span className="text-xs font-bold uppercase tracking-widest text-brand-accent">FRPD</span>
+              <h2 className="mt-2 text-3xl font-bold text-slate-900">{language === 'ar' ? 'فريق البحث' : language === 'fr' ? 'Notre équipe de recherche' : language === 'de' ? 'Unser Forschungsteam' : language === 'zh' ? '研究团队' : 'Our Research Team'}</h2>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {researchers.map((person, index) => (
+                <article key={`${person.full_name}-${index}`} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                  {person.photo_url && <img src={person.photo_url} alt={person.full_name} loading="lazy" className="h-64 w-full object-cover" />}
+                  <div className="p-5">
+                    <h3 className="text-xl font-bold text-slate-900">{person.full_name}</h3>
+                    {person.designation && <p className="mt-1 text-sm font-semibold text-brand-accent">{person.designation}</p>}
+                    {person.qualification && <p className="mt-2 text-sm text-slate-600">{person.qualification}</p>}
+                    {person.institution && <p className="mt-1 text-sm text-slate-500">{person.institution}</p>}
+                    {person.expertise && <p className="mt-3 text-sm text-slate-600">{person.expertise}</p>}
+                    {person.biography && <p className="mt-3 whitespace-pre-line text-sm leading-6 text-slate-600">{person.biography}</p>}
+                    <div className="mt-4 flex gap-4 text-sm font-semibold">
+                      {person.linkedin_url && <a href={person.linkedin_url} target="_blank" rel="noreferrer" className="text-blue-700 underline">LinkedIn</a>}
+                      {person.website_url && <a href={person.website_url} target="_blank" rel="noreferrer" className="text-blue-700 underline">Website</a>}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       {selectedItem && <ModalResearch item={selectedItem} onClose={() => setSelectedItem(null)} />}
     </>
   );
