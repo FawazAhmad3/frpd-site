@@ -215,7 +215,7 @@ function buildBatchCertificatePage(certificate: Detail): string {
   const borderStyle = design.border_style === "solid" ? "solid" : "double";
   const logo = design.logo_path || "/assets/icons/logo.png";
   const background = design.background_path || "";
-  const verifyUrl = window.location.origin + certificate.verification_url;
+  const verifyUrl = certificate.verification_url;
   const qr =
     "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" +
     encodeURIComponent(verifyUrl);
@@ -655,9 +655,7 @@ export default function CertificatesManager({
     }
   }
 
-  const verificationUrl = detail
-    ? window.location.origin + detail.verification_url
-    : "";
+  const verificationUrl = detail?.verification_url || "";
   const qr = detail
     ? "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" +
       encodeURIComponent(verificationUrl)

@@ -51,6 +51,7 @@ class Database
         } else {
             // Local development defaults only.
             $host = getenv('FRPD_DB_HOST') ?: '127.0.0.1';
+            $port = getenv('FRPD_DB_PORT') ?: '3307';
             $database = getenv('FRPD_DB_NAME') ?: 'frpd_cms';
             $username = getenv('FRPD_DB_USER') ?: 'root';
 
@@ -61,7 +62,7 @@ class Database
             }
         }
 
-        $dsn = "mysql:host={$host};dbname={$database};charset={$this->charset}";
+        $dsn = "mysql:host={$host};port=" . ($environment === 'production' ? 3306 : $port) . ";dbname={$database};charset={$this->charset}";
 
         $options = [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
