@@ -141,8 +141,12 @@ function startAppSession(): void
 
     // Detect HTTPS for secure cookie configuration.
     $isHttps = (
-        isset($_SERVER['HTTPS']) &&
-        $_SERVER['HTTPS'] !== 'off'
+        FRPD_APP_ENV === 'production' ||
+        (
+             isset($_SERVER['HTTPS']) &&
+             $_SERVER['HTTPS'] !== '' &&
+             strtolower((string) $_SERVER['HTTPS']) !== 'off'
+        )
     );
 
     session_name(APP_SESSION_NAME);

@@ -164,7 +164,11 @@ try {
     // ---------------------------------------------
     // Prepare protected upload directory
     // ---------------------------------------------
-    $directory = dirname(__DIR__, 2) . '/uploads/certificates/templates';
+    if (FRPD_APP_ENV === 'production') {
+        $directory = '/home/frpdpk13/public_html/uploads/certificates/templates';
+    } else {
+        $directory = dirname(__DIR__, 2) . '/uploads/certificates/templates';
+    }
 
     if (
         !is_dir($directory) &&
