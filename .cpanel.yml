@@ -3,3 +3,5 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/frpdpk13/public_html/
     - /bin/cp -R dist/. $DEPLOYPATH
+    - /bin/mkdir -p $DEPLOYPATH/assets
+    - /bin/cp -R public/assets/. $DEPLOYPATH/assets/
