@@ -1,4 +1,3 @@
-
 <?php
 /**
  * FRPD CMS - Authentication Manager

@@ -1,4 +1,3 @@
-
 <?php
 /**
  * FRPD CMS - Database-backed Login Rate Limiter
