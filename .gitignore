@@ -60,7 +60,6 @@ yarn-error.log*
 *.sln
 *.sw?
 
-/public/assets/certificates/managing-director-signature.webp
 
 # Local development and private website backup
 /backend/dev-router.php
