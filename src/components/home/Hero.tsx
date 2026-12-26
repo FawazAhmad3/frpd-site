@@ -1,27 +1,27 @@
-import { useState, useEffect, useCallback } from 'react';
-import { useLanguage } from '../../context/LanguageContext';
-import globalData from '../../data/global.json';
+import { useState, useEffect, useCallback } from "react";
+import { useLanguage } from "../../context/LanguageContext";
+import globalData from "../../data/global.json";
 
 const slides = [
   {
-    src: '/assets/images/01_PNG.png',
-    mobileSrc: '/assets/images/01_mobile.jpeg',
-    alt: 'Economic Growth & Development',
+    src: "/assets/images/01_PNG.png",
+    mobileSrc: "/assets/images/01_mobile.jpeg",
+    alt: "Economic Growth & Development",
   },
   {
-    src: '/assets/images/02_PNG.png',
-    mobileSrc: '/assets/images/02_mobile.jpeg',
-    alt: 'Research Policy and Training',
+    src: "/assets/images/02_PNG.png",
+    mobileSrc: "/assets/images/02_mobile.jpeg",
+    alt: "Research Policy and Training",
   },
   {
-    src: '/assets/images/03_JPEG.jpeg',
-    mobileSrc: '/assets/images/03_mobile.jpeg',
-    alt: 'Conference',
+    src: "/assets/images/03_JPEG.jpeg",
+    mobileSrc: "/assets/images/03_mobile.jpeg",
+    alt: "Conference",
   },
   {
-    src: '/assets/images/04_PNG.png',
-    mobileSrc: '/assets/images/04_mobile.jpeg',
-    alt: 'Professional Capacity Global Research',
+    src: "/assets/images/04_PNG.png",
+    mobileSrc: "/assets/images/04_mobile.jpeg",
+    alt: "Professional Capacity Global Research",
   },
 ];
 
@@ -48,13 +48,13 @@ export default function Hero() {
   }, [next]);
 
   return (
-    <div className="relative w-full pt-4 lg:pt-6">
+    <div className="hero-entrance relative w-full pt-4 lg:pt-6">
       <div className="relative w-full h-[480px] sm:h-[520px] md:h-[450px] lg:h-[550px] bg-brand-dark overflow-hidden bg-gray-900 group">
         {slides.map((slide, i) => (
           <picture
             key={i}
             className={`absolute inset-0 w-full h-full transition-all duration-[1500ms] ease-out ${
-              i === current ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
+              i === current ? "opacity-100 scale-100" : "opacity-0 scale-105"
             }`}
           >
             <source media="(max-width: 767px)" srcSet={slide.mobileSrc} />
@@ -92,20 +92,23 @@ export default function Hero() {
               aria-label={`Go to slide ${i + 1}`}
               onClick={() => goTo(i)}
               className={`w-3 h-3 rounded-full transition-all cursor-pointer shadow-lg ${
-                i === current ? 'bg-white scale-125' : 'bg-white/40'
+                i === current ? "bg-white scale-125" : "bg-white/40"
               }`}
             />
           ))}
         </div>
       </div>
 
-      {/* Ribbon */}
-      <div className="w-full text-center py-2.5 px-4" style={{ backgroundColor: '#0f1729' }}>
-        <p className="text-[#c75e2b] text-[10px] md:text-sm font-bold uppercase tracking-widest leading-relaxed">
+      {/* FRPD Brand Ribbon */}
+      <div className="w-full bg-[#0f1729] text-center px-4 py-4 md:py-5 border-t-2 border-[#c75e2b]">
+        <p className="text-white text-xs md:text-sm font-bold uppercase tracking-[0.18em] mb-1.5">
+          Research · Policy · Development
+        </p>
+
+        <p className="text-[#e8a17f] text-[10px] md:text-xs font-medium tracking-wide leading-relaxed">
           {t.ribbonText}
         </p>
       </div>
     </div>
   );
 }
-
