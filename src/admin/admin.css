@@ -1,27 +1,52 @@
+/* =========================================
+   FRPD ADMIN LOGIN PAGE
+========================================= */
+
 .admin-login-page {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 30px 18px;
+  box-sizing: border-box;
   background: linear-gradient(135deg, #102c45, #173f58 55%, #eaf0f3);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Login Card */
 
 .admin-login-card {
   width: 100%;
   max-width: 460px;
   padding: 42px 38px 28px;
+  box-sizing: border-box;
   background: #ffffff;
   border-radius: 16px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: adminLoginEntrance 0.6s ease-out both;
 }
+
+/* Subtle Entrance Animation */
+
+@keyframes adminLoginEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* FRPD Logo */
 
 .admin-login-brand {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 38px;
+  margin: 0 auto 32px;
   width: 100%;
 }
 
@@ -35,15 +60,19 @@
   object-position: center;
 }
 
+/* Welcome Heading */
+
 .admin-login-heading {
-  margin-bottom: 28px;
+  margin-bottom: 30px;
+  text-align: center;
 }
 
 .admin-login-label {
+  display: inline-block;
   color: #16845b;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 1.3px;
+  letter-spacing: 1.5px;
 }
 
 .admin-login-heading h1 {
@@ -51,6 +80,7 @@
   color: #16354a;
   font-size: 30px;
   font-weight: 750;
+  line-height: 1.25;
 }
 
 .admin-login-heading p {
@@ -59,6 +89,8 @@
   font-size: 14px;
   line-height: 1.6;
 }
+
+/* Login Form */
 
 .admin-login-form {
   display: flex;
@@ -75,6 +107,7 @@
 
 .admin-login-form input {
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
   padding: 14px 13px;
   border: 1px solid #d7e0e7;
@@ -83,34 +116,110 @@
   background: #ffffff;
   color: #1e293b;
   font-size: 14px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.admin-login-form input::placeholder {
+  color: #94a3b8;
 }
 
 .admin-login-form input:focus {
-  border-color: #16845b;
-  box-shadow: 0 0 0 3px rgba(22, 132, 91, 0.12);
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.13);
 }
 
-.admin-login-form button {
+/* Password Visibility */
+
+.admin-password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.admin-password-wrapper input {
+  padding-right: 48px;
+}
+
+.admin-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.admin-password-toggle:hover {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.admin-password-toggle:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.admin-password-toggle svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* FRPD Blue Login Button */
+
+.admin-login-form .admin-login-submit {
   margin-top: 17px;
   padding: 15px;
   border: none;
   border-radius: 8px;
-  background: #137b55;
+  background: #3b82f6;
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s ease;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.18);
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
-.admin-login-form button:hover:not(:disabled) {
-  background: #0e6244;
+.admin-login-form .admin-login-submit:hover:not(:disabled) {
+  background: #2563eb;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+  transform: translateY(-1px);
 }
 
-.admin-login-form button:disabled {
+.admin-login-form .admin-login-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.admin-login-form .admin-login-submit:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, 0.3);
+  outline-offset: 3px;
+}
+
+.admin-login-form .admin-login-submit:disabled {
   cursor: not-allowed;
   opacity: 0.65;
+  transform: none;
 }
+
+/* Login Error */
 
 .admin-login-error {
   margin-top: 8px;
@@ -123,6 +232,8 @@
   line-height: 1.5;
 }
 
+/* Footer */
+
 .admin-login-footer {
   display: flex;
   justify-content: space-between;
@@ -134,13 +245,20 @@
   font-size: 10px;
 }
 
+/* Mobile Responsive */
+
 @media (max-width: 480px) {
+  .admin-login-page {
+    padding: 20px 14px;
+  }
+
   .admin-login-card {
     padding: 32px 22px 24px;
+    border-radius: 13px;
   }
 
   .admin-login-brand {
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
 
   .admin-login-logo-image {
@@ -150,5 +268,26 @@
 
   .admin-login-heading h1 {
     font-size: 26px;
+  }
+
+  .admin-login-heading p {
+    font-size: 13px;
+  }
+
+  .admin-login-footer {
+    font-size: 9px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-login-card {
+    animation: none;
+  }
+
+  .admin-login-form input,
+  .admin-login-form button {
+    transition: none;
   }
 }
